@@ -28,6 +28,7 @@ Useful links:
 Authors:
 \itemize{
   \item Sharon Lutz \email{smlutz@hsph.harvard.edu}
+  \item Tom Chen
   \item Adam Reeson
 }
 
