@@ -1,8 +1,9 @@
 Package: AQD
 Title: Model Selection with the Approximate Quasi-Deviance
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: c(
     person("Sharon", "Lutz", email = "smlutz@hsph.harvard.edu", role = c("aut", "cre")),
+    person("Tom", "Chen", role = "aut"),
     person("Adam", "Reeson", role = "aut"))
 Description: Exhaustive variable selection using approximate quasi-deviance
     (AQD) criteria, which require only the mean-variance relationship of the

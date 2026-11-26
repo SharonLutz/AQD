@@ -4,7 +4,7 @@ Approximate quasi deviance function implementation: model selection with the App
 
 `dev_approximation()` fits every subset of a set of candidate covariates and selects the best mean model under three AQD criteria (AQD(y), AQD(mu) and AQD-opt3), alongside a baseline AIC and, optionally, the exact-likelihood AIC. AQD needs only the mean-variance relationship of the outcome.
 
-*Development version (0.0.0.9000).*
+*Version 0.1.0, the version used in the paper.*
 
 ## Installation
 
@@ -76,3 +76,9 @@ The working model (which gives the fitted means used by AQD) is a quasi-Poisson 
 -   **Input checks.** Rows with missing values are dropped; constant or collinear covariates stop with a message naming them; character covariates are treated as factors; column names may contain spaces or symbols.
 -   **Failed fits.** Failed or non-converged fits get criterion Inf (never selected) and are counted in `fit$failures`; per-model warnings are counted, not printed.
 -   **Run time.** Exhaustive search grows as 2\^p: 12 covariates = 4,096 models. Use `n_cores` (macOS/Linux) to run models in parallel.
+
+## Reproducing the paper's data application
+
+`run_copd.R` (in the package folder, not installed with the package) reproduces the COPDGene coronary artery calcium analysis. It needs the COPDGene data file `CACnhw.txt`, which is not distributed with the package. It gives p = 1.620, φ = 14.190 and the selected covariates in Table 2 of the paper. With `oracle = TRUE`, AQD-opt3 (c = 1/3) selects the same 9-covariate model as the exact Tweedie likelihood.
+
+`run_simulated.R` runs an example for each of the nine families.
