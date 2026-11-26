@@ -25,7 +25,9 @@
 #'   the other families the baseline AIC is already the exact likelihood (or,
 #'   for quasi-Poisson, no likelihood exists).
 #' @param penalty Penalty per parameter. 2 gives AIC-type criteria.
-#' @param c_grid Grid of expansion-point weights (between 0 and 1) searched by AQD-opt3.
+#' @param c_grid Weight c in the AQD-opt3 expansion point alpha = mu + c * (y - mu), between 0 and 1.
+#'   The default 1/3 minimizes the remainder factor c^2/2 - c/3 + 1/12. If several values are given,
+#'   the one with the smallest leading remainder term is used.
 #' @param eps Small positive bound used to keep means and variances away from zero.
 #' @param max_covariates Maximum number of candidate covariates (2^p models are fit).
 #' @param n_cores Number of cores for evaluating models in parallel (macOS/Linux only).
@@ -63,7 +65,7 @@
 dev_approximation <- function(data, outcome, covariates, family,
                               oracle = FALSE,
                               penalty = 2,
-                              c_grid = seq(0, 1, by = 0.05),
+                              c_grid = 1/3,
                               eps = 1e-4,
                               max_covariates = 15,
                               n_cores = 1) {

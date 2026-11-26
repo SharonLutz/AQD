@@ -52,7 +52,7 @@ cmp_lookup <- function(nu, mu_max, n_grid = 4000) {
 aqd_opt3 <- function(y, mu, wfun, wp, wpp, c_grid, eps) {
   Delta <- y - mu
   best_obj <- Inf
-  best_c <- 0.0
+  best_c <- c_grid[1]
 
   for (c in c_grid) {
     alpha <- pmax(mu + c * Delta, eps)
